@@ -1,8 +1,6 @@
-# Drone Location Optimization
+# Drone Dock Optimizer
 
-## Branch focus
-
-This branch (`newsolver`) replaces the commercial **Gurobi** solver used in earlier branches with an **open-source stack (PuLP + HiGHS)**, so the optimization model runs without a license, and adds the configuration to **deploy the web app publicly on Render**. It builds on the full-featured web app from [`web-interface`](https://github.com/rodriguezosvaldo/MetroSafe-UofL_Drone_Optimization/tree/web-interface).
+> This project started as research with Louisville Metro Emergency Services (MetroSafe). The data preparation and analysis behind it are documented in [Drone_Location_Optimization](https://github.com/rodriguezosvaldo/Drone_Location_Optimization).
 
 ## Introduction
 
@@ -47,8 +45,8 @@ The optimization model is solved with **HiGHS** (via PuLP), an open-source MIP s
 This downloads a copy of the project to your computer:
 
 ```bash
-git clone https://github.com/rodriguezosvaldo/Drone_Location_Optimization.git
-cd Drone_Location_Optimization
+git clone https://github.com/rodriguezosvaldo/Drone_Dock_Optimizer.git
+cd Drone_Dock_Optimizer
 ```
 
 ### 2. Create a virtual environment and install dependencies
@@ -183,13 +181,18 @@ Generated maps, charts, and Excel tables appear under **Generated files**. Downl
 ## Repository layout (brief)
 
 ```
-Drone_Location_Optimization/
+Drone_Dock_Optimizer/
 ├── run_web.py              # Start the web app
 ├── requirements.txt        # Installs backend dependencies
-├── backend/                # FastAPI API + optimization models
-├── frontend/               # Web UI (HTML / CSS / JS)
-├── data/                   # Optional raw project datasets
-└── output/                 # Optional processed datasets / figures
+├── render.yaml             # Render Blueprint
+├── backend/
+│   ├── app/                # FastAPI API (routes, services, session)
+│   ├── src/                # Optimization model (PuLP + HiGHS) and Dock / Incident classes
+│   ├── visualizations/     # Maps and charts
+│   └── uploads/            # Sample input files
+└── frontend/               # Web UI (HTML / CSS / JS)
 ```
+
+Generated maps and charts are written to `output/` (created at startup, not tracked).
 
 For most users, cloning the repo, installing dependencies, and running `python run_web.py` is enough. 

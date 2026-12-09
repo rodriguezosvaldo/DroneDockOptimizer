@@ -5,7 +5,7 @@ folium
 matplotlib
 plotly
 fpdf2
-pulp
+pulp>=2.8,<4  # PuLP 4 changed its API (LpStatus, LpVariable cat=)
 highspy
 fastapi
 uvicorn[standard]
