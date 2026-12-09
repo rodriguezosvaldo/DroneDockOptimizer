@@ -1,4 +1,4 @@
-# Drone Dock Optimizer
+# DroneDockOptimizer
 
 > This project started as research with Louisville Metro Emergency Services (MetroSafe). The data preparation and analysis behind it are documented in [Drone_Location_Optimization](https://github.com/rodriguezosvaldo/Drone_Location_Optimization).
 
@@ -45,8 +45,8 @@ The optimization model is solved with **HiGHS** (via PuLP), an open-source MIP s
 This downloads a copy of the project to your computer:
 
 ```bash
-git clone https://github.com/rodriguezosvaldo/Drone_Dock_Optimizer.git
-cd Drone_Dock_Optimizer
+git clone https://github.com/rodriguezosvaldo/DroneDockOptimizer.git
+cd DroneDockOptimizer
 ```
 
 ### 2. Create a virtual environment and install dependencies
@@ -181,7 +181,7 @@ Generated maps, charts, and Excel tables appear under **Generated files**. Downl
 ## Repository layout (brief)
 
 ```
-Drone_Dock_Optimizer/
+DroneDockOptimizer/
 ├── run_web.py              # Start the web app
 ├── requirements.txt        # Installs backend dependencies
 ├── render.yaml             # Render Blueprint
